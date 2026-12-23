@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head><script>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(/^g[0-9]+$/.test(v)&&v!=='g1798031971'&&location.search.indexOf('v='+v)<0){location.replace(location.pathname+'?v='+v);}}).catch(function(){});</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Четыре сборки</title>
+		<style>
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body { color: #3A261A; background-color: #EEE3CC; overflow: hidden; touch-action: none; }
+#canvas { display: block; }
+#canvas:focus { outline: none; }
+#status { position: absolute; inset: 0; background: #EEE3CC; display: flex; flex-direction: column;
+  justify-content: flex-end; align-items: center; visibility: hidden; overflow: hidden; }
+#status-splash { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+#k-load { position: absolute; z-index: 1; left: 50%; bottom: 9vh; transform: translateX(-50%);
+  width: min(78vw, 420px); text-align: center; font-family: Georgia, 'Times New Roman', serif;
+  opacity: 0; transition: opacity 0.25s; }
+#k-load.on { opacity: 1; }
+#k-bar { height: 22px; border: 3px solid #3A261A; border-radius: 12px; background: rgba(238,227,204,0.92);
+  box-shadow: 0 3px 0 rgba(58,38,26,0.35); overflow: hidden; }
+#k-fill { height: 100%; width: 0%; background: linear-gradient(#D1574A, #A8382D); transition: width 0.2s; }
+#k-text { margin-top: 10px; height: 26px; line-height: 26px; white-space: nowrap; overflow: hidden;
+  font-size: 19px; font-weight: bold; color: #3A261A; font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 6px #EEE3CC, 0 0 3px #EEE3CC; letter-spacing: 0.5px; }
+#status-notice { display: none; position: relative; z-index: 2; background-color: #F6ECD6; border-radius: 0.5rem;
+  border: 3px solid #3A261A; color: #3A261A; font-family: Georgia, serif; line-height: 1.3; margin: 0 2rem 30vh;
+  padding: 1rem; text-align: center; }
+</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><style>html,body,canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;}</style><script>document.addEventListener('contextmenu',function(e){e.preventDefault();});document.addEventListener('gesturestart',function(e){e.preventDefault();});</script>
+	</head>
+	<body>
+		<canvas id="canvas">
+			Браузер не поддерживает игру.
+		</canvas>
+
+		<noscript>
+			Включите JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" src="index.jpg?g1798031971" alt="" onload="document.getElementById('k-load').classList.add('on')" onerror="document.getElementById('k-load').classList.add('on')">
+			<div id="k-load"><div id="k-bar"><div id="k-fill"></div></div><div id="k-text">Загрузка… 0%</div></div>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="g1798031971.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"g1798031971","experimentalVK":false,"fileSizes":{"g1798031971.pck":1000728,"g1798031971.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const kLoad = document.getElementById('k-load');
+	const kFill = document.getElementById('k-fill');
+	const kText = document.getElementById('k-text');
+	setTimeout(() => kLoad.classList.add('on'), 1500);
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		kLoad.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('Не удалось запустить игру. Обновите страницу.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					const pct = Math.min(100, Math.round(100 * current / total));
+					kFill.style.width = pct + '%';
+					kText.textContent = 'Загрузка… ' + pct + '%';
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
