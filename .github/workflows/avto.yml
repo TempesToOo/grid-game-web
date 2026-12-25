@@ -1,5 +1,7 @@
 # Сам выпускает новые версии игр в лаунчер «Игротека». Раз в 20 минут смотрит, появилось ли новое в репозиториях игр,
 # собирает, запускает на настоящей Windows и выкладывает в ветку launcher. Что именно выпускать, записано в grid-game, launcher/katalog/igry.json.
+# Расписание GitHub опаздывает на часы или не срабатывает вовсе, поэтому каждый запуск сам назначает следующий (задание sled).
+# Паузу держит окружение pauza (Settings, Environments, Wait timer): пока идёт ожидание, машина не занята.
 # CHTENIE: ключ GitHub, который умеет только читать закрытые репозитории. Без него ничего не происходит.
 # Выключить: Actions, «Автовыпуск игр», три точки, Disable workflow.
 name: Автовыпуск игр
@@ -7,18 +9,18 @@ on:
   schedule:
     - cron: "7,27,47 * * * *"
   workflow_dispatch:
-permissions: { contents: write, issues: write }
-concurrency: avto
+permissions: { contents: write, issues: write, actions: write }
 env: { PYTHONUTF8: "1" }
 jobs:
   novye:
     runs-on: ubuntu-latest
+    concurrency: avto-novye
     timeout-minutes: 5
-    outputs: { igry: "${{ steps.n.outputs.igry }}" }
+    outputs: { igry: "${{ steps.n.outputs.igry }}", chas: "${{ steps.key.outputs.chas }}" }
     steps:
       - id: key
         env: { KEY: "${{ secrets.CHTENIE }}" }
-        run: '[ -n "$KEY" ] && echo est=1 >> "$GITHUB_OUTPUT" || echo "Ключа CHTENIE пока нет"'
+        run: 'echo "chas=$(date +%s)" >> "$GITHUB_OUTPUT"; [ -n "$KEY" ] && echo est=1 >> "$GITHUB_OUTPUT" || echo "Ключа CHTENIE пока нет"'
       - if: steps.key.outputs.est
         uses: actions/checkout@v4
         with: { repository: TempesToOo/grid-game, token: "${{ secrets.CHTENIE }}", persist-credentials: false, sparse-checkout: launcher }
@@ -32,6 +34,7 @@ jobs:
     needs: novye
     if: needs.novye.outputs.igry
     runs-on: windows-latest
+    concurrency: avto-vypusk
     timeout-minutes: 30
     defaults: { run: { shell: bash } }
     steps:
@@ -51,3 +54,17 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh issue create -R "$GITHUB_REPOSITORY" -a TempesToOo -t "Новая версия не попала в лаунчер" -b "Игры: ${{ needs.novye.outputs.igry }}. В лаунчере осталась прежняя версия. Подробности: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+  sled:
+    needs: [novye, vypusk]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: { name: pauza, deployment: false }
+    concurrency: { group: avto-sled, cancel-in-progress: true }
+    steps:
+      - name: Назначить следующую проверку
+        env: { GH_TOKEN: "${{ github.token }}", CHAS: "${{ needs.novye.outputs.chas }}" }
+        run: |
+          # Без паузы проверки пошли бы одна за другой без остановки, поэтому тогда цепочка обрывается.
+          if [ $(( $(date +%s) - ${CHAS:-0} )) -lt 240 ]; then echo "::warning::Пауза не настроена: Settings, Environments, pauza, Wait timer"; exit 0; fi
+          gh workflow run avto.yml -R "$GITHUB_REPOSITORY" --ref main
