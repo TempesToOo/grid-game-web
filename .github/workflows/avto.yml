@@ -1,0 +1,53 @@
+# Сам выпускает новые версии игр в лаунчер «Игротека». Раз в 20 минут смотрит, появилось ли новое в репозиториях игр,
+# собирает, запускает на настоящей Windows и выкладывает в ветку launcher. Что именно выпускать, записано в grid-game, launcher/katalog/igry.json.
+# CHTENIE: ключ GitHub, который умеет только читать закрытые репозитории. Без него ничего не происходит.
+# Выключить: Actions, «Автовыпуск игр», три точки, Disable workflow.
+name: Автовыпуск игр
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+permissions: { contents: write, issues: write }
+concurrency: avto
+env: { PYTHONUTF8: "1" }
+jobs:
+  novye:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { igry: "${{ steps.n.outputs.igry }}" }
+    steps:
+      - id: key
+        env: { KEY: "${{ secrets.CHTENIE }}" }
+        run: '[ -n "$KEY" ] && echo est=1 >> "$GITHUB_OUTPUT" || echo "Ключа CHTENIE пока нет"'
+      - if: steps.key.outputs.est
+        uses: actions/checkout@v4
+        with: { repository: TempesToOo/grid-game, token: "${{ secrets.CHTENIE }}", persist-credentials: false, sparse-checkout: launcher }
+      - if: steps.key.outputs.est
+        id: n
+        env: { CHTENIE: "${{ secrets.CHTENIE }}" }
+        run: |
+          igry=$(python3 launcher/tools/avto.py novye)
+          echo "igry=$igry" >> "$GITHUB_OUTPUT"
+  vypusk:
+    needs: novye
+    if: needs.novye.outputs.igry
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults: { run: { shell: bash } }
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with: { repository: TempesToOo/grid-game, token: "${{ secrets.CHTENIE }}", persist-credentials: false, sparse-checkout: "launcher\ntools" }
+      - name: Собрать, запустить, выложить
+        env: { CHTENIE: "${{ secrets.CHTENIE }}", ZAPIS: "${{ github.token }}", IGRY: "${{ needs.novye.outputs.igry }}" }
+        run: |
+          python -m pip install -q pillow
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global http.https://github.com/TempesToOo/grid-game-web.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$ZAPIS" | base64 -w0)"
+          python launcher/tools/avto.py vypusk $IGRY
+      - name: Написать хозяину, если не вышло
+        if: failure()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh issue create -R "$GITHUB_REPOSITORY" -a TempesToOo -t "Новая версия не попала в лаунчер" -b "Игры: ${{ needs.novye.outputs.igry }}. В лаунчере осталась прежняя версия. Подробности: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
