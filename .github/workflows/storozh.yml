@@ -1,0 +1,32 @@
+# Следит, чтобы «Автовыпуск игр» никогда не останавливался. Срабатывает каждый раз, когда тот закончился, упал или его отменили,
+# и ещё несколько раз в сутки по расписанию. Если следующая проверка не назначена, запускает её.
+name: Сторож автовыпуска
+on:
+  workflow_run:
+    workflows: ["Автовыпуск игр"]
+    types: [completed]
+  schedule:
+    - cron: "17,37,57 * * * *"
+  workflow_dispatch:
+permissions: { actions: write }
+concurrency: { group: storozh, cancel-in-progress: true }
+jobs:
+  storozh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { GH_TOKEN: "${{ github.token }}", W: "repos/${{ github.repository }}/actions/workflows/avto.yml" }
+    steps:
+      - run: |
+          # Расписание в открытом репозитории GitHub выключает после 60 дней тишины, включаем его заранее.
+          for f in avto storozh; do gh api -X PUT "${W%/*}/$f.yml/enable" || true; done
+          zhiv() { gh api "$W/runs?per_page=10" --jq 'any(.workflow_runs[]; .status != "completed")'; }
+          sleep 20
+          for i in 1 2 3 4 5; do
+            est=$(zhiv) || { sleep 30; continue; }
+            [ "$est" = true ] && { echo "Следующая проверка назначена, всё в порядке"; exit 0; }
+            # Пауза перед запуском, чтобы при поломке не гонять проверки без остановки.
+            [ "$i" = 1 ] && { sleep 120; continue; }
+            gh workflow run avto.yml -R "$GITHUB_REPOSITORY" --ref main && { echo "::notice::Цепочка обрывалась, проверка запущена снова"; exit 0; }
+            sleep 60
+          done
+          exit 1

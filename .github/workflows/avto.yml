@@ -1,6 +1,7 @@
 # Сам выпускает новые версии игр в лаунчер «Игротека». Раз в 20 минут смотрит, появилось ли новое в репозиториях игр,
 # собирает, запускает на настоящей Windows и выкладывает в ветку launcher. Что именно выпускать, записано в grid-game, launcher/katalog/igry.json.
 # Расписание GitHub опаздывает на часы или не срабатывает вовсе, поэтому каждый запуск сам назначает следующий (задание sled).
+# Если цепочка всё же оборвётся, её запустит снова storozh.yml или расписание.
 # Паузу держит окружение pauza (Settings, Environments, Wait timer): пока идёт ожидание, машина не занята.
 # CHTENIE: ключ GitHub, который умеет только читать закрытые репозитории. Без него ничего не происходит.
 # Выключить: Actions, «Автовыпуск игр», три точки, Disable workflow.
@@ -67,4 +68,5 @@ jobs:
         run: |
           # Без паузы проверки пошли бы одна за другой без остановки, поэтому тогда цепочка обрывается.
           if [ $(( $(date +%s) - ${CHAS:-0} )) -lt 240 ]; then echo "::warning::Пауза не настроена: Settings, Environments, pauza, Wait timer"; exit 0; fi
-          gh workflow run avto.yml -R "$GITHUB_REPOSITORY" --ref main
+          for i in 1 2 3; do gh workflow run avto.yml -R "$GITHUB_REPOSITORY" --ref main && exit 0; sleep 20; done
+          exit 1
