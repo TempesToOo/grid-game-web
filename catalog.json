@@ -1,0 +1,570 @@
+{
+ "format": 1,
+ "app": {
+  "version": "1.0.5",
+  "file": "app/app-1.0.5.pck",
+  "sha256": "784ddd6249baedb3f5564009fde8b0379bb75329e5e10321df72086ffc0dcb2e",
+  "shell": 1,
+  "setup": "Igroteka-Setup.exe",
+  "setup_sha256": "ee4f1eece5079e886e7446edfc010c9316ba279efbf0733d12f70022aa12c8df"
+ },
+ "engines": {},
+ "games": [
+  {
+   "id": "vmesto-menya",
+   "name": "Вместо меня",
+   "tagline": "Фокусник вышел на сцену кукольного театра, а куклы не хотят его отпускать. Каждый забег складывается по-новому.",
+   "accent": "#f0b34a",
+   "exe": "Vmesto",
+   "engine": "4.8",
+   "args": [
+    "--",
+    "--ready"
+   ],
+   "feed": {
+    "list": "https://raw.githubusercontent.com/TempesToOo/grid-game-web/windows/novoe.json",
+    "file": "https://raw.githubusercontent.com/TempesToOo/grid-game-web/windows/igra-%s.pck"
+   },
+   "news": [
+    {
+     "version": "0.16.0",
+     "date": "2026-12-24",
+     "text": [
+      "Новый зал: над сценой на верёвках висят прожектор, портал и гиря. Попади в столб, и декорация рухнет на всех, кто под ней.",
+      "В морском театре вместо них падают якорь, штурвал и волна."
+     ]
+    },
+    {
+     "version": "0.15.0",
+     "date": "2026-12-24",
+     "text": [
+      "Новый зал с вращающейся сценой: круг возит и тебя, и кукол.",
+      "На круге открываются люки. Обычная кукла в них пропадает, а ты теряешь сердце."
+     ]
+    },
+    {
+     "version": "0.14.0",
+     "date": "2026-12-24",
+     "text": [
+      "Все куклы нарисованы заново и поворачиваются в восемь сторон.",
+      "В зале появился живой свет."
+     ]
+    }
+   ],
+   "art": {
+    "hero": "art/vmesto-menya-hero-b9093ff3.jpg",
+    "logo": "art/vmesto-menya-logo-f888e945.png",
+    "icon": "art/vmesto-menya-icon-ad6103ba.png",
+    "ico": "art/vmesto-menya-ico-25036742.ico",
+    "shots": [
+     "art/vmesto-menya-shot-1-06c351cc.jpg",
+     "art/vmesto-menya-shot-2-0c8bac1b.jpg",
+     "art/vmesto-menya-shot-3-e2050498.jpg"
+    ]
+   },
+   "version": "",
+   "size": 0,
+   "sha256": "",
+   "file": ""
+  },
+  {
+   "id": "mig",
+   "name": "Миг",
+   "tagline": "Быстрый рогалик-экшен. Увернись рывком в последний миг, и время встанет: руби всех, кого успеешь.",
+   "accent": "#e0203f",
+   "exe": "Mig",
+   "engine": "4.8",
+   "args": [],
+   "news": [
+    {
+     "version": "11.0.0",
+     "date": "2026-12-25",
+     "text": [
+      "В Godot: вещи, умения, кузница, экраны сверены с браузером",
+      "В браузере: вещи, уровни, места, добыча"
+     ]
+    },
+    {
+     "version": "10.0.0",
+     "date": "2026-12-25",
+     "text": [
+      "Игра переехала на Godot: теперь это программа для ПК, F11 переключает полный экран.",
+      "Восемь героев, у каждого свои приёмы.",
+      "Собранные вещи остаются навсегда и складываются в сборки."
+     ]
+    }
+   ],
+   "art": {
+    "hero": "art/mig-hero-039322f1.jpg",
+    "logo": "art/mig-logo-ca2a16f6.png",
+    "icon": "art/mig-icon-892348cd.png",
+    "ico": "art/mig-ico-ef30b2b2.ico",
+    "shots": [
+     "art/mig-shot-1-d7558ba8.jpg",
+     "art/mig-shot-2-82185128.jpg",
+     "art/mig-shot-3-f1351b7c.jpg",
+     "art/mig-shot-4-b8c1bbc8.jpg"
+    ]
+   },
+   "version": "11.0.0",
+   "size": 9205624,
+   "sha256": "1558605b766bd3ef3b28b2d59e5b8cb98999fbddab757ac8382bf802b124b0b2",
+   "file": "games/mig-11.0.0.pck"
+  },
+  {
+   "id": "splav",
+   "name": "Сплав",
+   "tagline": "Колдунья спускается этаж за этажом и собирает руны. Две подходящие сплавляются в новое заклинание.",
+   "accent": "#ff8a3c",
+   "exe": "Splav",
+   "engine": "4.8",
+   "args": [],
+   "news": [
+    {
+     "version": "9.0.1",
+     "date": "2026-12-25",
+     "text": [
+      "Настройки в паузе: полный экран, громкость, тряска"
+     ]
+    },
+    {
+     "version": "9.0.0",
+     "date": "2026-12-25",
+     "text": [
+      "Искры, тень прошлого забега, клятвы, развилка"
+     ]
+    },
+    {
+     "version": "8.0.0",
+     "date": "2026-12-25",
+     "text": [
+      "Редкость вещей, мелочи, кузня, сердца боссов, щитоносец, жрец, подрывник, призрак; подкуп убран",
+      "Подкуп врагов за монеты (Q), до трёх наёмников с твоими сплавами",
+      "Руны падают редко, секретные комнаты, сундуки и мимики, автомат, колодец, причуды боя, 24 реликвии"
+     ]
+    },
+    {
+     "version": "5.0.0",
+     "date": "2026-12-25",
+     "text": [
+      "Этаж «Пески» и Небесный налётчик, жертвенник, испытание, шипы, бочки",
+      "Монеты, торговец и 14 реликвий"
+     ]
+    },
+    {
+     "version": "3.0.0",
+     "date": "2026-12-25",
+     "text": [
+      "Четыре ячейки для рун.",
+      "Великие сплавы и облики: третья руна меняет саму колдунью.",
+      "Вожаки среди врагов и манекен для проверки урона.",
+      "Урон и хитбоксы стали честнее. F3 показывает хитбоксы."
+     ]
+    },
+    {
+     "version": "2.0.0",
+     "date": "2026-12-25",
+     "text": [
+      "Два этажа: Склеп и Лавовая крепость, в конце каждого ждёт босс.",
+      "18 рун меняют выстрел, ещё три усиливают колдунью.",
+      "Две подходящие руны сплавляются. Всего сплавов 30, найденные записываются в книгу."
+     ]
+    }
+   ],
+   "art": {
+    "hero": "art/splav-hero-b66168dc.jpg",
+    "logo": "art/splav-logo-1a56af37.png",
+    "icon": "art/splav-icon-a44a65e2.png",
+    "ico": "art/splav-ico-709e98b9.ico",
+    "shots": [
+     "art/splav-shot-1-98c52a40.jpg",
+     "art/splav-shot-2-e592d7f7.jpg",
+     "art/splav-shot-3-2fda078a.jpg"
+    ]
+   },
+   "version": "9.0.1",
+   "size": 1845720,
+   "sha256": "22c86b4b49ba6be39075ca077918ca93d649a59034b0b25464f648049dfe19fa",
+   "file": "games/splav-9.0.1.pck"
+  },
+  {
+   "id": "kuznya",
+   "name": "Кузница Ядра",
+   "tagline": "Кузнец сам собирает своё оружие: форма, линза и катушка меняют каждый выстрел. Три волны, босс, и круг начинается заново, но злее.",
+   "accent": "#ffab4a",
+   "exe": "Kuznya",
+   "engine": "4.8",
+   "args": [],
+   "news": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-28",
+     "text": [
+      "Первая версия в лаунчере.",
+      "Три формы оружия, шесть деталей к ним и сплав, который соединяет две детали.",
+      "Три волны врагов, босс «Горнило» и круги, которые становятся всё труднее."
+     ]
+    }
+   ],
+   "art": {
+    "hero": "art/kuznya-hero-bc68f07a.jpg",
+    "logo": "art/kuznya-logo-82b61e17.png",
+    "icon": "art/kuznya-icon-3e4cba16.png",
+    "ico": "art/kuznya-ico-b6c15522.ico",
+    "shots": [
+     "art/kuznya-shot-1-ead621fa.jpg",
+     "art/kuznya-shot-2-c6f5ef9c.jpg",
+     "art/kuznya-shot-3-f5aa1ebc.jpg",
+     "art/kuznya-shot-4-e669503e.jpg"
+    ]
+   },
+   "version": "1.0.0",
+   "size": 280540,
+   "sha256": "985455cdd7cfe0eaa8a706f524a3f71b64fd1e640a335b7da4964b6d3e17276d",
+   "file": "games/kuznya-1.0.0.pck"
+  },
+  {
+   "id": "korolevstvo",
+   "name": "Королевство",
+   "tagline": "Собери мешок жителей королевства. Каждый ход они ложатся на стол, и соседи усиливают друг друга.",
+   "accent": "#c9a24c",
+   "exe": "Korolevstvo",
+   "engine": "4.8",
+   "args": [],
+   "news": [
+    {
+     "version": "5.0.1",
+     "date": "2026-12-22",
+     "text": [
+      "Первую реликвию выбираешь в начале забега, остальные приходят за боссов и из Лавки.",
+      "После победы над боссом можно забрать его трофей. Он сильный, но за него придётся платить.",
+      "Наборы карт стали чище: лишних карт в них больше нет."
+     ]
+    }
+   ],
+   "art": {
+    "hero": "art/korolevstvo-hero-e6fd3fd1.jpg",
+    "logo": "art/korolevstvo-logo-dafcb0bb.png",
+    "icon": "art/korolevstvo-icon-07bade8c.png",
+    "ico": "art/korolevstvo-ico-27bebf4c.ico",
+    "shots": [
+     "art/korolevstvo-shot-1-121d21cf.jpg",
+     "art/korolevstvo-shot-2-79d3d61f.jpg",
+     "art/korolevstvo-shot-3-3f8cc3c6.jpg",
+     "art/korolevstvo-shot-4-f695d97b.jpg"
+    ]
+   },
+   "version": "5.0.1",
+   "size": 24727572,
+   "sha256": "f795bac5fa0e4438334a0ef89fe3ebb7f71da4629ec08af452f224377ec818bc",
+   "file": "games/korolevstvo-5.0.1.pck"
+  },
+  {
+   "id": "bodycam-shooter",
+   "sama": true,
+   "accent": "#ffab4a",
+   "exe": "BodycamShooter",
+   "engine": "4.8",
+   "args": [],
+   "news": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-28",
+     "text": [
+      "Новая игра в лаунчере."
+     ]
+    }
+   ],
+   "art": {
+    "hero": "art/bodycam-shooter-hero-8edb81f7.jpg",
+    "logo": "art/bodycam-shooter-logo-d7e5e086.png",
+    "icon": "art/bodycam-shooter-icon-825f9a88.png",
+    "ico": "art/bodycam-shooter-ico-d5d3a812.ico",
+    "shots": [
+     "art/bodycam-shooter-shot-1-f77386b5.jpg"
+    ]
+   },
+   "version": "1.0.0",
+   "size": 70514996,
+   "sha256": "3a31ddd69ad62a19b9e501c0fdeee35968d525cd5d66ff059084a1a82eb8c484",
+   "file": "games/bodycam-shooter-1.0.0.pck",
+   "name": "Вызов 0417",
+   "tagline": "Шутер от первого лица с картинкой нагрудной камеры"
+  },
+  {
+   "id": "dark-roguelite",
+   "sama": true,
+   "accent": "#ffab4a",
+   "exe": "DarkRoguelite",
+   "engine": "4.8",
+   "args": [],
+   "news": [
+    {
+     "version": "1.0.11",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.0.10",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.0.9",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.0.8",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.0.7",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.0.6",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.0.5",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.0.4",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.0.3",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.0.2",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    }
+   ],
+   "art": {
+    "hero": "art/dark-roguelite-hero-9ae2777c.jpg",
+    "logo": "art/dark-roguelite-logo-a01978e9.png",
+    "icon": "art/dark-roguelite-icon-e3790883.png",
+    "ico": "art/dark-roguelite-ico-11f3d0d5.ico",
+    "shots": [
+     "art/dark-roguelite-shot-1-5879a181.jpg"
+    ]
+   },
+   "version": "1.0.11",
+   "size": 17881076,
+   "sha256": "9c112d326e8383abff5d263876b8dcbe653892c1c8e1d10d1cf2e1dcc4dbedbd",
+   "file": "games/dark-roguelite-1.0.11.pck",
+   "name": "Dark Roguelite",
+   "tagline": "Новая игра."
+  },
+  {
+   "id": "fantasy-cards",
+   "sama": true,
+   "accent": "#ffab4a",
+   "exe": "FantasyCards",
+   "engine": "4.8",
+   "args": [],
+   "news": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-28",
+     "text": [
+      "Новая игра в лаунчере."
+     ]
+    }
+   ],
+   "art": {
+    "hero": "art/fantasy-cards-hero-37943737.jpg",
+    "logo": "art/fantasy-cards-logo-b00ae047.png",
+    "icon": "art/fantasy-cards-icon-8654400f.png",
+    "ico": "art/fantasy-cards-ico-69cb894f.ico",
+    "shots": [
+     "art/fantasy-cards-shot-1-a97b2da6.jpg"
+    ]
+   },
+   "version": "1.0.0",
+   "size": 20928500,
+   "sha256": "861902d8ad462e993a1f8233939132da7b9d4ca9a1df66ae920e170bfc651618",
+   "file": "games/fantasy-cards-1.0.0.pck",
+   "name": "Драконья казна",
+   "tagline": "Новая игра."
+  },
+  {
+   "id": "mayak-0317",
+   "sama": true,
+   "accent": "#ffab4a",
+   "exe": "Mayak0317",
+   "engine": "4.8",
+   "args": [],
+   "news": [
+    {
+     "version": "1.3.1",
+     "date": "2026-12-30",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.3.0",
+     "date": "2026-12-30",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.2.6",
+     "date": "2026-12-30",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.2.5",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.2.3",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.2.2",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.2.1",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.2.0",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.1.0",
+     "date": "2026-12-29",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.0.0",
+     "date": "2026-12-29",
+     "text": [
+      "Новая игра в лаунчере."
+     ]
+    }
+   ],
+   "art": {
+    "hero": "art/mayak-0317-hero-8264e9c5.jpg",
+    "logo": "art/mayak-0317-logo-0e40e5b0.png",
+    "icon": "art/mayak-0317-icon-9fef4ff7.png",
+    "ico": "art/mayak-0317-ico-797f2bd8.ico",
+    "shots": [
+     "art/mayak-0317-shot-1-2f679061.jpg"
+    ]
+   },
+   "version": "1.3.1",
+   "size": 19690456,
+   "sha256": "35e1bc6d4bba60dfaeab52279a3cc67f052c691533c3927f10be6b041d443ddf",
+   "file": "games/mayak-0317-1.3.1.pck",
+   "name": "03:17",
+   "tagline": "Смотритель маяка чинит, варит масло и помогает соседям. Уютная работа в тихом портовом городке, где все часы пока идут верно."
+  },
+  {
+   "id": "poka-pomnyat",
+   "sama": true,
+   "accent": "#ffab4a",
+   "exe": "PokaPomnyat",
+   "engine": "4.8",
+   "args": [],
+   "news": [
+    {
+     "version": "1.2.1",
+     "date": "2027-01-01",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.2.0",
+     "date": "2026-12-30",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.1.0",
+     "date": "2026-12-30",
+     "text": [
+      "Небольшие исправления."
+     ]
+    },
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "text": [
+      "Новая игра в лаунчере."
+     ]
+    }
+   ],
+   "art": {
+    "hero": "art/poka-pomnyat-hero-ca2fcafb.jpg",
+    "logo": "art/poka-pomnyat-logo-3cb6a9dd.png",
+    "icon": "art/poka-pomnyat-icon-60440471.png",
+    "ico": "art/poka-pomnyat-ico-5cf7da76.ico",
+    "shots": [
+     "art/poka-pomnyat-shot-1-63beaf01.jpg"
+    ]
+   },
+   "version": "1.2.1",
+   "size": 264572,
+   "sha256": "71a3e60e393ae3f59689dc69b6e3c8a9b5c7bd554912558ea71f17c2c7cffb73",
+   "file": "games/poka-pomnyat-1.2.1.pck",
+   "name": "Пока помнят",
+   "tagline": "Помогаешь отцу в деревне у залива: лодка, лес, остров. А потом все начинают его забывать."
+  }
+ ]
+}

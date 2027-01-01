@@ -1,0 +1,33 @@
+{
+ "mig": {
+  "commit": "3d145c982507db0dda584dbdbcf936551932a232"
+ },
+ "splav": {
+  "commit": "2a6026cc64c83a1fc04a35d9ee13272220906aa2"
+ },
+ "korolevstvo": {
+  "commit": "7c54bb4c336039b5893e8ad1f8adc9859288f495"
+ },
+ "kuznya": {
+  "commit": "2667de06f446badf1954d0f569a6838aca67a817"
+ },
+ "bodycam-shooter": {
+  "commit": "9da479246528de144123f926d1de23a9fb63af12"
+ },
+ "dark-roguelite": {
+  "commit": "74be06cc4f8c69c9ab98c6c54b643738f92ddb4b"
+ },
+ "fantasy-cards": {
+  "commit": "32252b9d8034f1f541dd47b736576b14531871c9"
+ },
+ "dark-roguelite-hunt-probe": {
+  "commit": "c23af376cd76a739d759016a01b108ef06d84873"
+ },
+ "mayak-0317": {
+  "commit": "22aa2ced75c3b5a39834dbcdf88409942501387a",
+  "bad": "d2cf34d481b065b48481adb322b6b747c377ad34"
+ },
+ "poka-pomnyat": {
+  "commit": "3c897fa0bde133e5a1e8069098512a7d0020526d"
+ }
+}
